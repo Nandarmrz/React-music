@@ -1,38 +1,62 @@
-import React, { Component } from "react";
-import Header from "./components/Header";
-import Song from "./components/Song";
+import React, { useState, useEffect } from "react";
+import Header from "./components/Header/Header";
+import SearchResults from "./components/SearchResults/SearchResults";
+import Library from "./components/Library/Library";
 import "./App.css";
 
-class App extends Component {
-  componentDidMount() {
-    console.log("Cargado correctamente");
-  }
+const App = () =>{
+  const [searchResults] = useState ([
+    {
+      id: 1,
+      title: "In your eyes",
+      artist: "The weeknd",
+      duration: "3:57" 
+    },
+    {
+      id:2,
+      title: "Fondo de pantalla",
+      artist: "Bohemio & Sofi Saar",
+      duration: "2:29"
+    },
+    {
+      id:3,
+      title: "More than Words",
+      artist: "Back beach all starts",
+      duration: "2:50"
+    }
+  ]);
 
-  render () {
-    return (
-      <div className="App">
-        <Header />
+  const [library, setLibrary] = useState ([]);
 
-        <div className="song-list">
-          <Song
-          titulo="In your eyes"
-          artista="The weeknd"
-          duracion="3:57"
-        />
-        <Song 
-        titulo="Fondo de pantalla"
-        artista="Bohemio & Sofi Saar"
-        duracion="2:29"
-        />
-        <Song 
-        titulo="More than Words"
-        artista="Back beach all starts"
-        duracion="2:50"
-        />
-        </div>
-      </div>
+  const addToLibrary = (song) => {
+    const exists = library.find (
+      (item) => item.id === song.id
     );
-  }
-}
+    if (!exists) {
+      setLibrary([...library, song]);
+    }
+  };
 
-export default App; 
+  useEffect (() => {
+    console.log(
+      `Biblioteca actualizada. Canciones guardadas: ${library.length}`
+    );
+  }, [library]); 
+
+  return (
+    <div className="App">
+      <Header/>
+
+      <div className="container">
+        <SearchResults 
+          songs={searchResults}
+          onAddSong ={addToLibrary}
+        />
+        <Library songs={library}/>
+      
+      </div>
+    </div>
+  );
+};
+
+export default App;
