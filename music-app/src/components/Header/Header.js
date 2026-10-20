@@ -1,12 +1,12 @@
 import React from "react";
-import "./style.css";
+import {HeaderContainer, HeaderTitle} from "./Header.styles";
 
 const Header = () => {
     return (
-        <header className="header">
-            <h1>Mi Aplicación de Música</h1>
-        </header>
+        <HeaderContainer>
+            <HeaderTitle>Mi Aplicación de Música</HeaderTitle>
+        </HeaderContainer>
     );
-}
+};
 
-export default Header;
+export default Header; 

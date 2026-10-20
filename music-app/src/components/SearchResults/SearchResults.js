@@ -1,26 +1,39 @@
 import React from "react";
-/*import Song from "../Song/Song";*/
 import {Link} from "react-router-dom";
-import "./style.css";
+import Song from "../Song/Song";
+import {ResultsContainer, DetailLink} from "./Results.styles";
 
-const SearchResults = ({songs}) => {
+const SearchResults = ({songs =[], library = [], onAdd}) => {
     return (
-        <div className="search-results">
+        <section>
             <h2>Resultados de busqueda</h2>
 
-            {songs.map((album) => (
-               <div key={album.idAlbum} className="song-card">
-                <h3>{album.strAlbum}</h3>
-                <p>Artista: {album.strArtist}</p>
-                <p>Año: {album.intYearReleased}</p>
-                <Link to={`/song/${album.idAlbum}`}>
-                Ver detalles
-                </Link> 
-        </div>
+            <ResultsContainer>
+                {songs.map((album)=>{
+                    const isAdded = library.some (
+                        (item) => item.idAlbum === album.idAlbum
+                    );
 
-            ))}
-        </div>
+                    return(
+                        <div key={album.idAlbum}>
+                            <Song
+                            song ={album}
+                            isAdded={isAdded}
+                            onAdd={onAdd}
+                            />
+
+                            <DetailLink
+                            as={Link}
+                            to={`/song/${album.idAlbum}`}
+                            >
+                                Ver detalles
+                            </DetailLink>
+                        </div>
+                    );
+                })}
+            </ResultsContainer>
+        </section>
     );
 };
-
+           
 export default SearchResults;

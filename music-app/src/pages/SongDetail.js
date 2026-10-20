@@ -6,7 +6,7 @@ const SongDetail = () => {
 
   const { id } = useParams();
 
-  const url = `https://www.theaudiodb.com/api/v1/json/2/album.php?m=${id}`;
+  const url = `https://www.theaudiodb.com/api/v1/json/123/album.php?m=${id}`;
 
   const {
     data,
@@ -14,11 +14,31 @@ const SongDetail = () => {
     error
   } = useFetch(url);
 
-  if (loading) return <p>Cargando...</p>;
+  if (loading){
+    return <p>Cargando...</p>;
+  }
 
-  if (error) return <p>{error}</p>;
+  if (error) {
+    return (
+      <div>
+        <p>Error: {error}</p>
+        <Link to="/">Volver</Link>
+      </div>
+    );
+  }
 
-  const album = data.album[0];
+  const albumData = data?.album;
+  const album =Array.isArray(albumData)
+  ? albumData [0] : albumData;
+
+  if (!album){
+    return (
+      <div>
+        <p>Album no encontrado</p>
+        <Link to="/">Volver</Link>
+      </div>
+    );
+  }
 
   return (
 
@@ -28,11 +48,13 @@ const SongDetail = () => {
 
       <h1>{album.strAlbum}</h1>
 
+      {album.strAlbumThumb && (
       <img
         src={album.strAlbumThumb}
         alt={album.strAlbum}
         width="250"
       />
+    )}
 
       <p><strong>Artista:</strong> {album.strArtist}</p>
 

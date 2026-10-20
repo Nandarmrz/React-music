@@ -1,26 +1,27 @@
 import React from "react";
 import Song from "../Song/Song";
-import "./style.css";
+import {LibraryContainer, LibraryTitle, EmptyMessage} from "./Library.styles";
 
-const Library = ({songs}) =>{
+const Library = ({songs = [], onRemove}) =>{
     return (
-        <div className = "Library">
-            <h2>Mi  biblioteca</h2>
+        <LibraryContainer>
+            <LibraryTitle>Mi  biblioteca</LibraryTitle>
 
             {songs.length === 0 ? (
-                <p>No hay lista de canciones</p>
-
+                <EmptyMessage>No hay lista de canciones</EmptyMessage>
             ) : (
                 songs.map((song) => (
                 <Song 
-                key={song.id} 
+                key={song.id || song.idAlbum} 
                 song={song} 
+                onAdd={onRemove}
+                isAdded= {true}
                 />
 
                 ))
             )}
-        </div>
+        </LibraryContainer>
     );
-}
+};
 
 export default Library;
